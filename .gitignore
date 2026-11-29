@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded user files (keep directory structure only)
+backend/uploads/certificates/*
+!backend/uploads/certificates/.gitkeep
+
+# Project specification / PDFs
+*.pdf
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor folders
+.vscode/
+.idea/
+*.swp
+*.swo

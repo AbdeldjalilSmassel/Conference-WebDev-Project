@@ -1,0 +1,23 @@
+# Git
+.git
+.gitignore
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Documentation & project spec
+*.pdf
+README.md
+
+# Uploaded user files (mounted/created at runtime)
+backend/uploads/certificates/*
+!backend/uploads/certificates/.gitkeep
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
