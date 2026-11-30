@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - INNOVEX 2026</title>
+    <!-- Google Fonts for matching typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+<link rel="stylesheet" href="assets/css/registration_style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">INNOVEX 2026</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Sessions</a>
+            <a href="#" class="active">Registration</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="form-wrapper">
+            <h2>Join The Conference</h2>
+            <p class="capacity-badge">Remaining Places: <span id="spots-remaining">50</span></p>
+
+            <form id="registration-form" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lastname">Last Name *</label>
+                        <input type="text" id="lastname" name="lastname" required placeholder="Doe">
+                        <span class="error-msg" id="error-lastname">Last name is required.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="firstname">First Name *</label>
+                        <input type="text" id="firstname" name="firstname" required placeholder="John">
+                        <span class="error-msg" id="error-firstname">First name is required.</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="john.doe@example.com">
+                        <span class="error-msg" id="error-email">Valid email is required.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+213 555 123 456">
+                        <span class="error-msg" id="error-phone">Phone number is required.</span>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="organization">Organization / Institution *</label>
+                    <input type="text" id="organization" name="organization" required placeholder="University of Constantine">
+                    <span class="error-msg" id="error-organization">Organization is required.</span>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="category">Participant Category *</label>
+                    <select id="category" name="category" required>
+                        <option value="" disabled selected>Select a category...</option>
+                        <option value="student">Student</option>
+                        <option value="professional">Professional</option>
+                        <option value="academic">Academic</option>
+                    </select>
+                    <span class="error-msg" id="error-category">Please select a category.</span>
+                </div>
+
+                <!-- Conditional Student Upload -->
+                <div id="student-upload-group">
+                    <label for="certificate">Upload Enrollment Certificate (PDF or Image) *</label>
+                    <input type="file" id="certificate" name="certificate" accept=".pdf, image/*">
+                    <span class="error-msg" id="error-certificate">Please upload a valid PDF or image file (max 5MB).</span>
+                </div>
+
+                <div class="sessions-group">
+                    <label>Desired Sessions (Select at least one) *</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="sessions[]" value="ai"> AI & Machine Learning
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="sessions[]" value="cyber"> Cybersecurity
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="sessions[]" value="iot"> IoT & Smart Cities
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="sessions[]" value="web3"> Web3 & Blockchain
+                        </label>
+                    </div>
+                    <span class="error-msg" id="error-sessions">Please select at least one session.</span>
+                </div>
+
+                <div class="terms-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I accept the <a href="#">Terms of Use</a> and the <a href="#">Privacy Policy</a> of INNOVEX 2026. *</label>
+                </div>
+                <span class="error-msg" id="error-terms" style="margin-top: -20px; margin-bottom: 20px; display: none;">You must accept the terms.</span>
+
+                <button type="submit" class="btn-submit" id="submit-btn">Submit Registration</button>
+            </form>
+
+            <!-- Success Message Container -->
+            <div id="success-message">
+                <h3>Registration Successful!</h3>
+                <p>Thank you for registering for INNOVEX 2026. We have sent a confirmation email to your address.</p>
+                <button class="btn-submit" onclick="location.reload()" style="margin-top: 20px;">Register Another</button>
+            </div>
+        </div>
+    </div>
+
+<script rel="script" src="assets/js/registration.js"></script>
+</body>
+</html>
