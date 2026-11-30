@@ -26,14 +26,15 @@ body {
 
 /* --- CENTERED HEADER & NAVIGATION --- */
 header {
-    position: absolute;
-    top: 0;
-    left: 0;
+    position: relative;
     width: 100%;
     display: flex;
     justify-content: center; /* Centers the nav */
     align-items: center;
-    padding: 25px 50px;
+    padding: 18px 50px;
+    background-color: rgba(43, 23, 69, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     z-index: 10;
 }
 
@@ -74,12 +75,11 @@ nav a:hover, nav a.active {
     flex: 1;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 120px 5% 100px 5%;
-    min-height: 100vh;
+    justify-content: flex-start;
+    padding: 40px 5%;
     position: relative;
-    /* Gradient overlay to blend the image */
-    background: linear-gradient(90deg, var(--bg-dark) 40%, rgba(18, 7, 31, 0.4) 100%);
+    isolation: isolate; /* Keep ::before inside .hero stacking context */
+    background: linear-gradient(90deg, rgba(18, 7, 31, 0.72) 0%, rgba(18, 7, 31, 0.35) 45%, rgba(18, 7, 31, 0) 70%);
 }
 
 /* Background Image Setup */
@@ -87,46 +87,43 @@ nav a:hover, nav a.active {
     content: '';
     position: absolute;
     top: 0;
-    right: 0;
-    width: 60%;
+    left: 0;
+    width: 100%;
     height: 100%;
-    /* UPDATE THIS PATH to your image filename */
     background-image: url('../images/robot-image.jpg');
     background-size: cover;
-    background-position: center left;
+    background-position: center center;
     z-index: -1;
-    mask-image: linear-gradient(to right, transparent 0%, black 30%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 30%);
 }
 
 .hero-content {
-    max-width: 650px;
+    max-width: 760px;
     z-index: 1;
 }
 
 .tagline {
-    font-size: 0.9rem;
-    letter-spacing: 2px;
+    font-size: 0.95rem;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
     color: var(--text-muted);
-    margin-bottom: 40px;
+    margin-bottom: 34px;
     font-weight: 600;
 }
 
 .event-details {
     display: flex;
-    gap: 50px;
-    margin-bottom: 20px;
-    font-size: 0.95rem;
+    gap: 80px;
+    margin-bottom: 28px;
+    font-size: 1.05rem;
     color: var(--text-light);
-    line-height: 1.5;
+    line-height: 1.45;
 }
 
 h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 4rem;
-    line-height: 1.1;
-    margin-bottom: 25px;
+    font-size: clamp(2.8rem, 4vw, 4.1rem);
+    line-height: 1.12;
+    margin-bottom: 26px;
     font-weight: 700;
 }
 
@@ -134,28 +131,29 @@ h1 {
     color: var(--accent-pink);
     font-style: italic;
     display: block;
-    margin-top: 10px;
+    margin-top: 8px;
+    padding-left: 64px;
 }
 
 .description {
-    font-size: 1.1rem;
-    line-height: 1.6;
+    font-size: 1.2rem;
+    line-height: 1.55;
     color: #d1cfdb;
-    margin-bottom: 40px;
-    max-width: 90%;
+    margin-bottom: 36px;
+    max-width: 580px;
 }
 
 .btn-join {
     display: inline-block;
-    padding: 15px 40px;
+    padding: 18px 46px;
     background-color: var(--accent-pink);
     color: var(--bg-dark);
     text-decoration: none;
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 1.05rem;
     text-transform: uppercase;
     letter-spacing: 1px;
-    border-radius: 2px;
+    border-radius: 4px;
     transition: background-color 0.3s, transform 0.2s;
 }
 
@@ -166,36 +164,36 @@ h1 {
 
 /* Countdown Footer */
 .countdown-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
+    position: relative;
     width: 100%;
-    background-color: rgba(26, 11, 46, 0.9);
+    background-color: rgba(43, 23, 69, 0.88);
     backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 18px 0;
     display: flex;
     justify-content: center;
-    gap: 80px;
+    gap: clamp(30px, 6vw, 90px);
+    z-index: 10;
 }
 
 .countdown-item {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    align-items: baseline;
+    gap: 8px;
 }
 
 .countdown-number {
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-size: 1.15rem;
+    font-weight: 600;
     color: var(--text-light);
 }
 
 .countdown-label {
-    font-size: 0.85rem;
+    font-size: 1.05rem;
     text-transform: uppercase;
-    color: var(--text-muted);
-    letter-spacing: 1px;
+    color: var(--text-light);
+    letter-spacing: 0.8px;
+    font-weight: 400;
 }
 
 /* Responsive Design */
@@ -239,6 +237,7 @@ h1 {
         gap: 15px;
     }
     h1 { font-size: 2.5rem; }
+    .highlight-text { padding-left: 0; }
     .description { margin: 0 auto 30px auto; }
 
     .countdown-bar {
