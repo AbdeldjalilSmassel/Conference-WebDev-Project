@@ -1,0 +1,319 @@
+:root {
+    --bg-dark: #12071f;
+    --bg-card: #1e0f33;
+    --primary-purple: #3d1c66;
+    --accent-pink: #eab8e4;
+    --accent-pink-hover: #d69ccf;
+    --text-light: #f4f4f9;
+    --text-muted: #a09eb0;
+    --error-red: #ff4d4d;
+    --success-green: #4dff88;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    background-image: radial-gradient(circle at 50% 0%, var(--primary-purple) 0%, var(--bg-dark) 50%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- CENTERED HEADER & NAVIGATION --- */
+header {
+    position: relative;
+    display: flex;
+    justify-content: center; /* Centers the nav */
+    align-items: center;
+    padding: 20px 50px;
+    background-color: rgba(26, 11, 46, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    position: absolute;
+    left: 50px; /* Pins logo to the left */
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav {
+    display: flex;
+    gap: 40px; /* Space between links */
+}
+
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: var(--accent-pink);
+}
+/* ----------------------------------- */
+
+/* Main Form Container */
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.form-wrapper {
+    background-color: var(--bg-card);
+    padding: 40px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: 0 0 30px rgba(166, 90, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glowing decorative element */
+.form-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(234, 184, 228, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.capacity-badge {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--accent-pink);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* Form Grid */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: var(--text-light);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 10px rgba(234, 184, 228, 0.3);
+}
+
+select option {
+    background-color: var(--bg-card);
+    color: var(--text-light);
+}
+
+/* Sessions Checkboxes */
+.sessions-group {
+    margin-bottom: 20px;
+}
+
+.checkbox-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    margin-right: 10px;
+    accent-color: var(--accent-pink);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* Student Upload Field (Hidden by default) */
+#student-upload-group {
+    display: none;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: rgba(234, 184, 228, 0.05);
+    border-left: 3px solid var(--accent-pink);
+    border-radius: 4px;
+}
+
+input[type="file"] {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+input[type="file"]::file-selector-button {
+    background-color: var(--primary-purple);
+    color: var(--text-light);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: background 0.3s;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: var(--accent-pink);
+    color: var(--bg-dark);
+}
+
+/* Terms and Conditions */
+.terms-group {
+    margin-bottom: 30px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.terms-group input[type="checkbox"] {
+    margin-top: 4px;
+    margin-right: 10px;
+    accent-color: var(--accent-pink);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.terms-group label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 0;
+}
+
+.terms-group a {
+    color: var(--accent-pink);
+    text-decoration: none;
+}
+
+/* Submit Button */
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--accent-pink);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: var(--accent-pink-hover);
+    transform: translateY(-2px);
+}
+
+.btn-submit:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Error Messages */
+.error-msg {
+    color: var(--error-red);
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: none;
+}
+
+/* Success Message */
+#success-message {
+    display: none;
+    text-align: center;
+    padding: 20px;
+}
+
+#success-message h3 {
+    color: var(--success-green);
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+    .logo {
+        position: relative;
+        left: 0;
+        margin-bottom: 15px;
+    }
+    nav {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .form-row, .checkbox-group {
+        grid-template-columns: 1fr;
+    }
+}
