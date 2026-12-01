@@ -5,67 +5,104 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>INNOVEX 2026 - Home</title>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Inter:wght@400;600;800&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="assets/css/home_style.css">
 </head>
 <body>
 
-    <header>
-        <a href="#" class="logo">INNOVEX 2026</a>
-        <nav>
-            <a href="#" class="active">Home</a>
-            <a href="#">Sessions</a>
-            <a href="registration.html">Registration</a>
-        </nav>
-    </header>
+<header>
+    <!-- CHANGED: Replaced text and SVG with the image logo -->
+    <a href="#" class="logo-container">
+        <img src="assets/images/logo.png" alt="INNOVEX Logo" class="logo-img">
+    </a>
 
-    <main class="hero">
-        <div class="hero-content">
-            <div class="tagline">| Technology & Innovation |</div>
-            
-            <div class="event-details">
-                <div>
-                    26, 28th<br>
-                    Of December
-                </div>
-                <div>
-                    Zenith<br>
-                    Constantine
-                </div>
+    <!-- Centered Navigation -->
+    <nav>
+        <a href="#" class="active">Home</a>
+        <a href="session.html">Sessions</a>
+        <a href="registration.html">Registration</a>
+    </nav>
+
+    <!-- Right Side Button -->
+    <div class="header-right">
+        <a href="registration.html" class="btn-register">
+            REGISTER NOW
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+    </div>
+</header>
+
+<main class="hero">
+    <div class="hero-image-wrapper"></div>
+
+    <div class="hero-content">
+        <div class="tagline">TECHNOLOGY & INNOVATION</div>
+
+        <div class="info-row">
+            <div class="info-item">
+                <!-- Calendar Icon -->
+                <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
+                26 December
             </div>
+            <div class="divider-vertical"></div>
+            <div class="info-item">
+                <!-- Location Pin Icon -->
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                Zenith Constantine
+            </div>
+        </div>
 
-            <h1>
-                Build Your Future With
-                <span class="highlight-text">INNOVEX 2026</span>
-            </h1>
+        <h1>
+            Build Your Future With
+            <span class="highlight-text">INNOVEX 2026</span>
+        </h1>
 
-            <p class="description">
-                Step Into A World Of Innovation Where Bold Ideas Meet Emerging Technologies. Discover New Perspectives And Be Part Of The Future Being Built Today.
-            </p>
+        <p class="description">
+            Step Into A World Of Innovation Where Bold Ideas Meet Emerging Technologies. Discover New Perspectives And Be Part Of The Future Being Built Today.
+        </p>
 
-            <a href="registration.html" class="btn-join">Join The Conference</a>
-        </div>
-    </main>
+        <a href="registration.html" class="btn-join">
+            JOIN THE CONFERENCE
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+    </div>
+</main>
 
-    <!-- Countdown Timer -->
-    <footer class="countdown-bar">
-        <div class="countdown-item">
-            <span class="countdown-number">15</span>
-            <span class="countdown-label">Days</span>
+<!-- Floating Countdown Box -->
+<div class="countdown-container">
+    <div class="countdown-label-left">
+        <!-- Hourglass Icon -->
+        <svg viewBox="0 0 24 24"><path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5l-4-4V4h8v3.5l-4 4z"/></svg>
+        <div class="countdown-label-text">
+            <span>TIME UNTIL</span>
+            <span>INNOVEX 2026</span>
         </div>
-        <div class="countdown-item">
-            <span class="countdown-number">17</span>
-            <span class="countdown-label">Hours</span>
+    </div>
+
+    <div class="countdown-timer">
+        <div class="time-block">
+            <div class="time-number">15</div>
+            <div class="time-label">DAYS</div>
         </div>
-        <div class="countdown-item">
-            <span class="countdown-number">48</span>
-            <span class="countdown-label">Minutes</span>
+        <div class="timer-divider"></div>
+        <div class="time-block">
+            <div class="time-number">17</div>
+            <div class="time-label">HOURS</div>
         </div>
-        <div class="countdown-item">
-            <span class="countdown-number">55</span>
-            <span class="countdown-label">Seconds</span>
+        <div class="timer-divider"></div>
+        <div class="time-block">
+            <div class="time-number">48</div>
+            <div class="time-label">MINUTES</div>
         </div>
-    </footer>
+        <div class="timer-divider"></div>
+        <div class="time-block">
+            <div class="time-number">55</div>
+            <div class="time-label">SECONDS</div>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>
