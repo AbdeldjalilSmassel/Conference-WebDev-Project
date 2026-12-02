@@ -8,6 +8,7 @@ if (isValid) {
 
     $.ajax({
         url: '../backend/register.php', // The path to your friend's PHP file
+        /*It should return { "success": true } or { "success": false, "message": "Failed" }*/
         type: 'POST',
         data: formData,
         processData: false, // Required for FormData

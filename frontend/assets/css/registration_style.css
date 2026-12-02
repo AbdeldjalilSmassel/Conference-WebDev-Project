@@ -117,7 +117,7 @@ nav a.active::after {
     justify-content: flex-end;
 }
 
-.btn-register {
+.btn-login {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -132,7 +132,7 @@ nav a.active::after {
     transition: all 0.3s;
 }
 
-.btn-register:hover {
+.btn-login:hover {
     background-color: transparent;
     color: var(--accent-pink);
 }
@@ -500,7 +500,7 @@ body {
     background: var(--bg-dark);
     border-radius: 16px;
     border: 2px solid var(--accent-pink);
-    box-shadow: 
+    box-shadow:
         0 0 30px rgba(200, 100, 255, 0.4),
         inset 0 0 20px rgba(200, 100, 255, 0.1);
     overflow: hidden;

@@ -134,7 +134,7 @@ nav a.active::after {
     justify-content: flex-end;
 }
 
-.btn-register {
+.btn-login {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -148,18 +148,18 @@ nav a.active::after {
     transition: background-color 0.3s, transform 0.2s;
 }
 
-.btn-register:hover {
+.btn-login:hover {
     background-color: var(--accent-pink-hover);
     transform: scale(1.05);
 }
 
-.btn-register svg {
+.btn-login svg {
     width: 16px;
     height: 16px;
     transition: transform 0.3s;
 }
 
-.btn-register:hover svg {
+.btn-login:hover svg {
     transform: translateX(3px);
 }
 

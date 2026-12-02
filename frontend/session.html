@@ -8,8 +8,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
     <link rel="stylesheet" href="assets/css/session.css">
-
 </head>
 <body>
 
@@ -17,16 +17,14 @@
         <a href="index.html" class="logo-container">
             <img src="assets/images/logo.png" alt="INNOVEX Logo" class="logo-img">
         </a>
-
         <nav>
             <a href="index.html">Home</a>
             <a href="#" class="active">Sessions</a>
             <a href="registration.html">Registration</a>
         </nav>
-
         <div class="header-right">
-            <a href="registration.html" class="btn-register">
-                REGISTER NOW ↗
+            <a href="organizer/login.html" class="btn-login">
+                ORGANIZER PANEL ↗
             </a>
         </div>
     </header>
@@ -40,154 +38,12 @@
         </p>
     </main>
 
-    <div class="sessions-container">
-        
-        <!-- Day 1 -->
-        <div class="session-card" id="day-1">
-            <div class="card-header" onclick="toggleAccordion('day-1')">
-                <div class="day-info-wrapper">
-                    <div class="day-badge">DAY 1</div>
-                    <div class="date-time-col">
-                        <div class="date-time-row">
-                            <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
-                            26 December, 2026
-                        </div>
-                        <div class="date-time-row">
-                            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                            09:00 AM – 05:00 PM
-                        </div>
-                    </div>
-                </div>
-                <div class="session-count-col">
-                    <svg viewBox="0 0 24 24"><path d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/></svg>
-                    <div class="count-text">
-                        3 SESSIONS
-                        <small>2 Morning • 1 Afternoon</small>
-                    </div>
-                </div>
-                <button class="btn-view-schedule">
-                    VIEW SCHEDULE
-                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </button>
-            </div>
-            
-            <div class="card-body">
-                <button class="close-btn" onclick="toggleAccordion('day-1')">
-                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
-                
-                <div class="session-content-grid">
-                    <div class="session-main">
-                        <div class="session-title-num">Session 1</div>
-                        <div class="session-time">
-                            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                            09:00 AM – 10:30 AM
-                        </div>
-                        <h3 class="session-topic">The Next Era of AI</h3>
-                        <p class="session-desc">
-                            Explore how artificial intelligence is evolving, its real-world applications, and what it means for businesses and society.
-                        </p>
-                        <div class="session-images">
-                            <div class="img-placeholder img-1"></div>
-                            <div class="img-placeholder img-2"></div>
-                            <div class="img-placeholder img-3"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="speaker-profile">
-                        <div class="speaker-img"></div>
-                        <div class="speaker-name">Dr. Adam Carter</div>
-                        <div class="speaker-title">AI & Innovation Researcher</div>
-                        <div class="speaker-line"></div>
-                    </div>
-                </div>
-            </div>
+    <!-- DYNAMIC CONTAINER: JS will inject all the session cards here -->
+    <div class="sessions-container" id="sessions-container">
+        <!-- Loading state (removed once JS loads) -->
+        <div style="text-align: center; color:black; padding: 50px;">
+            Loading sessions...
         </div>
-
-        <!-- Day 2 -->
-        <div class="session-card" id="day-2">
-            <div class="card-header" onclick="toggleAccordion('day-2')">
-                <div class="day-info-wrapper">
-                    <div class="day-badge">DAY 2</div>
-                    <div class="date-time-col">
-                        <div class="date-time-row">
-                            <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
-                            27 December, 2026
-                        </div>
-                        <div class="date-time-row">
-                            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                            09:00 AM – 05:00 PM
-                        </div>
-                    </div>
-                </div>
-                <div class="session-count-col">
-                    <svg viewBox="0 0 24 24"><path d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/></svg>
-                    <div class="count-text">
-                        3 SESSIONS
-                        <small>2 Morning • 1 Afternoon</small>
-                    </div>
-                </div>
-                <button class="btn-view-schedule">
-                    VIEW SCHEDULE
-                    <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </button>
-            </div>
-            <div class="card-body">
-                <button class="close-btn" onclick="toggleAccordion('day-2')">
-                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
-                <div class="session-content-grid">
-                    <div class="session-main">
-                        <div class="session-title-num">Session 1</div>
-                        <h3 class="session-topic">Cybersecurity in the Modern Age</h3>
-                        <p class="session-desc">Details for Day 2 sessions will appear here.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Day 3 -->
-        <div class="session-card" id="day-3">
-            <div class="card-header" onclick="toggleAccordion('day-3')">
-                <div class="day-info-wrapper">
-                    <div class="day-badge">DAY 3</div>
-                    <div class="date-time-col">
-                        <div class="date-time-row">
-                            <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
-                            28 December, 2026
-                        </div>
-                        <div class="date-time-row">
-                            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                            09:00 AM – 05:00 PM
-                        </div>
-                    </div>
-                </div>
-                <div class="session-count-col">
-                    <svg viewBox="0 0 24 24"><path d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/></svg>
-                    <div class="count-text">
-                        3 SESSIONS
-                        <small>2 Morning • 1 Afternoon</small>
-                    </div>
-                </div>
-                <button class="btn-view-schedule">
-                    VIEW SCHEDULE
-                    <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </button>
-            </div>
-            <div class="card-body">
-                <button class="close-btn" onclick="toggleAccordion('day-3')">
-                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
-                <div class="session-content-grid">
-                    <div class="session-main">
-                        <div class="session-title-num">Session 1</div>
-                        <h3 class="session-topic">The Future of Web3</h3>
-                        <p class="session-desc">Details for Day 3 sessions will appear here.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
     </div>
 
     <!-- Floating Countdown Box -->
@@ -202,46 +58,28 @@
 
         <div class="countdown-timer">
             <div class="time-block">
-                <div class="time-number">25</div>
+                <div class="time-number" id="cd-days">25</div>
                 <div class="time-label">DAYS</div>
             </div>
             <div class="timer-divider"></div>
             <div class="time-block">
-                <div class="time-number">00</div>
+                <div class="time-number" id="cd-hours">00</div>
                 <div class="time-label">HOURS</div>
             </div>
             <div class="timer-divider"></div>
             <div class="time-block">
-                <div class="time-number">00</div>
+                <div class="time-number" id="cd-mins">00</div>
                 <div class="time-label">MINS</div>
             </div>
             <div class="timer-divider"></div>
             <div class="time-block">
-                <div class="time-number">00</div>
+                <div class="time-number" id="cd-secs">00</div>
                 <div class="time-label">SECS</div>
             </div>
         </div>
     </div>
 
-    <script>
-        function toggleAccordion(dayId) {
-            const $card = $('#' + dayId);
-            const isExpanded = $card.hasClass('expanded');
-
-            // If clicking a closed card, close all others first
-            if (!isExpanded) {
-                $('.session-card').removeClass('expanded');
-                $('.card-body').slideUp();
-                
-                // Open the clicked one
-                $card.addClass('expanded');
-                $card.find('.card-body').slideDown();
-            } else {
-                // If clicking an open card (or the X button), close it
-                $card.removeClass('expanded');
-                $card.find('.card-body').slideUp();
-            }
-        }
-    </script>
+    <!-- Load the session logic -->
+    <script src="assets/js/session.js"></script>
 </body>
 </html>

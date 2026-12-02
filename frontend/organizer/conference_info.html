@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conference Information - INNOVEX 2026</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../assets/css/conference_info.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="../assets/images/logo.png" alt="INNOVEX Logo">
+            <span>Organizer Panel</span>
+        </div>
+
+        <div class="menu-label">Main Menu</div>
+        
+        <nav class="nav-menu">
+            <a href="dashboard.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                Dashboard
+            </a>
+            <a href="#" class="nav-item active">
+                <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
+                Conference Information
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                Organizing Team
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
+                Program & Sessions
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                Speakers
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                Registrations
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+                Contact Messages
+            </a>
+        </nav>
+
+        <div class="logout">
+            <a href="../index.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+                Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        
+        <!-- Top Header -->
+        <div class="top-header">
+            <div class="page-title-area">
+                <span class="page-tag">| INNOVEX 2026 |</span>
+                <h1>Conference Information</h1>
+                <div class="page-subtitle">Edit the event details shown on the public website.</div>
+            </div>
+            
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <button type="button" class="btn-save" id="save-btn" form="conference-form">Save changes</button>
+                <div class="user-profile">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                    <span>Organizer</span>
+                    <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Grid -->
+        <form id="conference-form">
+            <div class="form-grid">
+                
+                <!-- LEFT PANEL (Overview) -->
+                <div class="panel">
+                    <h2 class="panel-title">Overview</h2>
+                    
+                    <div class="form-group">
+                        <label for="conf-name">Conference name</label>
+                        <input type="text" id="conf-name" name="name" class="form-control" placeholder="INNOVEX 2026" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="conf-theme">Theme</label>
+                        <input type="text" id="conf-theme" name="theme" class="form-control" placeholder="Technology & Innovation" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="conf-desc">Conference Description</label>
+                        <textarea id="conf-desc" name="description" class="form-control" placeholder="INNOVEX is a technology and innovation conference..." required></textarea>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <label>Conference Objectives</label>
+                        <span style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 15px;">Add each objective separately.</span>
+                        
+                        <div class="objectives-list" id="objectives-container">
+                            <!-- JS will inject objectives here -->
+                        </div>
+                        
+                        <button type="button" class="btn-add-objective" id="add-objective-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            Add another objective
+                        </button>
+                    </div>
+                </div>
+
+                <!-- RIGHT PANEL (Event Details) -->
+                <div class="panel">
+                    <h2 class="panel-title">Event details</h2>
+
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label for="start-date">Start date</label>
+                            <div class="input-icon-wrapper">
+                                <input type="text" id="start-date" name="start_date" class="form-control" placeholder="26 Dec 2026" required>
+                                <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="end-date">End date</label>
+                            <div class="input-icon-wrapper">
+                                <input type="text" id="end-date" name="end_date" class="form-control" placeholder="28 Dec 2026" required>
+                                <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="venue">Venue</label>
+                        <input type="text" id="venue" name="venue" class="form-control" placeholder="Zenith" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <div class="input-icon-wrapper">
+                            <input type="text" id="address" name="address" class="form-control" placeholder="Enter street address, Constantine" required>
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label for="latitude">Latitude</label>
+                            <input type="text" id="latitude" name="latitude" class="form-control" placeholder="Enter latitude">
+                        </div>
+                        <div class="form-group">
+                            <label for="longitude">Longitude</label>
+                            <input type="text" id="longitude" name="longitude" class="form-control" placeholder="Enter longitude">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="capacity">Maximum capacity</label>
+                        <input type="number" id="capacity" name="capacity" class="form-control" placeholder="500" required>
+                        <span style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; display: block;">Maximum number of confirmed attendees.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="target-audience">Target audience</label>
+                        <input type="text" id="target-audience" name="target_audience" class="form-control" placeholder="Students, researchers, and professionals" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="topics">Topics</label>
+                        <select id="topics" name="topics" class="form-control" style="appearance: none; cursor: pointer;">
+                            <option value="AI, Cybersecurity, IoT, Web3, Cloud Computing, Data Science, Robotics, Blockchain, 5G">9 topics selected</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+        </form>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast">Changes saved successfully!</div>
+
+    <!-- Link to JS -->
+    <script src="../assets/js/conference_info.js"></script>
+
+</body>
+</html>
