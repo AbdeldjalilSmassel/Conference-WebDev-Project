@@ -74,6 +74,8 @@ document.addEventListener("DOMContentLoaded", function() {
             document.getElementById('longitude').value = data.longitude || '';
             document.getElementById('capacity').value = data.capacity || '';
             document.getElementById('target-audience').value = data.target_audience || '';
+            // FIX: Populate the topics field when loading conference info
+            document.getElementById('topics').value = data.topics || '';
 
             // Populate objectives
             if (data.objectives && data.objectives.length > 0) {

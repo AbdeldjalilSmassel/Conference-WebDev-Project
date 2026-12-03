@@ -179,9 +179,8 @@
 
                     <div class="form-group">
                         <label for="topics">Topics</label>
-                        <select id="topics" name="topics" class="form-control" style="appearance: none; cursor: pointer;">
-                            <option value="AI, Cybersecurity, IoT, Web3, Cloud Computing, Data Science, Robotics, Blockchain, 5G">9 topics selected</option>
-                        </select>
+                        <!-- FIX: Replaced hardcoded 1-option <select> with an editable text input so organizers can actually edit topics -->
+                        <input type="text" id="topics" name="topics" class="form-control" placeholder="AI, Cybersecurity, IoT, Web3, Cloud Computing">
                     </div>
 
                 </div>
