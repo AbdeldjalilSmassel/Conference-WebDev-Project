@@ -163,4 +163,42 @@ document.addEventListener("DOMContentLoaded", function() {
             body.style.display = 'none';
         }
     };
+
+    // --- 3. FIX: LIVE COUNTDOWN TIMER (previously #cd-days/hours/mins/secs were hardcoded) ---
+    let countdownInterval = null;
+    function startCountdown(targetDateStr) {
+        const targetTime = new Date(targetDateStr).getTime();
+        if (isNaN(targetTime)) return;
+        if (countdownInterval) clearInterval(countdownInterval);
+
+        const daysEl  = document.getElementById('cd-days');
+        const hoursEl = document.getElementById('cd-hours');
+        const minsEl  = document.getElementById('cd-mins');
+        const secsEl  = document.getElementById('cd-secs');
+
+        function updateTimer() {
+            const diff = Math.max(0, targetTime - Date.now());
+            const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins  = Math.floor((diff / (1000 * 60)) % 60);
+            const secs  = Math.floor((diff / 1000) % 60);
+
+            if (daysEl)  daysEl.textContent  = String(days).padStart(2, '0');
+            if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+            if (minsEl)  minsEl.textContent  = String(mins).padStart(2, '0');
+            if (secsEl)  secsEl.textContent  = String(secs).padStart(2, '0');
+        }
+
+        updateTimer();
+        countdownInterval = setInterval(updateTimer, 1000);
+    }
+
+    // Start with default date; update dynamically if conference info API responds
+    startCountdown('2026-12-26T09:00:00');
+    fetch('../backend/get_conference_info.php')
+        .then(res => res.json())
+        .then(info => {
+            if (info && info.target_date) startCountdown(info.target_date);
+        })
+        .catch(() => { /* Keep default countdown if backend isn't reachable yet */ });
 });
