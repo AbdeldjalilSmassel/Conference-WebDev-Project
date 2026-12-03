@@ -92,6 +92,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
     let currentDay = null;
     let currentSessionId = null;
+    // FIX: Track each day's real date from get_options.php (avoids hardcoded dates & UTC timezone shift)
+    let dayDates = {};
 
     // Edit Form Elements
     const tabsContainer = document.getElementById('day-tabs');
@@ -135,6 +137,7 @@ document.addEventListener("DOMContentLoaded", function() {
                         loadSessions();
                     });
                     tabsContainer.appendChild(btn);
+                    if (day.date) dayDates[day.id] = day.date;
                     if (index === 0) currentDay = day.id;
                 });
 
@@ -232,9 +235,18 @@ document.addEventListener("DOMContentLoaded", function() {
     // 5. MODAL LOGIC (Add Session)
     document.getElementById('btn-add-session').addEventListener('click', () => {
         addForm.reset();
-        // Auto-fill date based on current tab day (assuming Day 1 = 26th, etc.)
-        const dateObj = new Date(2026, 11, 25 + parseInt(currentDay));
-        document.getElementById('add-session-date').value = dateObj.toISOString().split('T')[0];
+        // FIX: Use day's date from API if provided, otherwise format local YYYY-MM-DD
+        // (Previously used toISOString(), which shifted the date back by 1 day in UTC+1 timezones)
+        let defaultDate = dayDates[currentDay];
+        if (!defaultDate) {
+            const dayNum = parseInt(currentDay, 10) || 1;
+            const dateObj = new Date(2026, 11, 25 + dayNum);
+            const yyyy = dateObj.getFullYear();
+            const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const dd = String(dateObj.getDate()).padStart(2, '0');
+            defaultDate = `${yyyy}-${mm}-${dd}`;
+        }
+        document.getElementById('add-session-date').value = defaultDate;
 
         modalOverlay.style.display = 'flex';
     });
