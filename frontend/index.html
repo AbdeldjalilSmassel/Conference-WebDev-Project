@@ -23,7 +23,8 @@
     <nav>
         <a href="#" class="active">Home</a>
         <a href="session.html">Sessions</a>
-        <a href="organizer/login.html">Registration</a>
+        <!-- FIX: Point Registration link to registration.html instead of organizer/login.html -->
+        <a href="registration.html">Registration</a>
     </nav>
 
     <!-- Right Side Button -->
@@ -48,15 +49,17 @@
                 26 December
             </div>
             <div class="divider-vertical"></div>
-            <div class="info-item">
+            <!-- FIX: Added missing id="conf-location" so home.js can update the location without crashing -->
+            <div class="info-item" id="conf-location">
                 <!-- Location Pin Icon -->
                 <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
                 Zenith Constantine
             </div>
         </div>
 
-        <h1 id="conf-title-main">
-            Build Your Future With
+        <!-- FIX: Moved id="conf-title-main" onto its own span so updating it does not wipe out #conf-title-highlight -->
+        <h1>
+            <span id="conf-title-main">Build Your Future With</span>
             <span class="highlight-text" id="conf-title-highlight">INNOVEX 2026</span>
         </h1>
 
@@ -82,24 +85,25 @@
         </div>
     </div>
 
+    <!-- FIX: Added IDs to countdown numbers so home.js can update them dynamically -->
     <div class="countdown-timer">
         <div class="time-block">
-            <div class="time-number">15</div>
+            <div class="time-number" id="cd-days">00</div>
             <div class="time-label">DAYS</div>
         </div>
         <div class="timer-divider"></div>
         <div class="time-block">
-            <div class="time-number">17</div>
+            <div class="time-number" id="cd-hours">00</div>
             <div class="time-label">HOURS</div>
         </div>
         <div class="timer-divider"></div>
         <div class="time-block">
-            <div class="time-number">48</div>
+            <div class="time-number" id="cd-mins">00</div>
             <div class="time-label">MINUTES</div>
         </div>
         <div class="timer-divider"></div>
         <div class="time-block">
-            <div class="time-number">55</div>
+            <div class="time-number" id="cd-secs">00</div>
             <div class="time-label">SECONDS</div>
         </div>
     </div>
