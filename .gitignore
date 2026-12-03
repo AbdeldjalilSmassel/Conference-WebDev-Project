@@ -6,6 +6,14 @@
 # Uploaded user files (keep directory structure only)
 backend/uploads/certificates/*
 !backend/uploads/certificates/.gitkeep
+backend/uploads/speakers/*
+!backend/uploads/speakers/.gitkeep
+backend/uploads/team/*
+!backend/uploads/team/.gitkeep
+
+# Local SQLite database
+backend/database.sqlite
+backend/database.sqlite-journal
 
 # Project specification / PDFs
 *.pdf
