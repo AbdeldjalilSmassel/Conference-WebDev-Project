@@ -23,9 +23,8 @@ document.addEventListener("DOMContentLoaded", function() {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    // Success! Redirect to the dashboard
-                    // Make sure your dashboard file is actually named index.html or dashboard.html
-                    window.location.href = 'index.html';
+                    // FIX: Redirect to dashboard.html (previously redirected to non-existent organizer/index.html)
+                    window.location.href = 'dashboard.html';
                 } else {
                     // Show error
                     loginBtn.disabled = false;
