@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speakers - INNOVEX 2026</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../assets/css/speakers.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="../assets/images/logo.png" alt="INNOVEX Logo">
+            <span>Organizer Panel</span>
+        </div>
+        <div class="menu-label">Main Menu</div>
+        <nav class="nav-menu">
+            <a href="dashboard.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                Dashboard
+            </a>
+            <a href="conference_info.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
+                Conference Information
+            </a>
+            <a href="team.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                Organizing Team
+            </a>
+            <a href="programs.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
+                Program & Sessions
+            </a>
+            <a href="#" class="nav-item active">
+                <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                Speakers
+            </a>
+            <a href="registration_review.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                Registrations
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+                Contact Messages
+            </a>
+        </nav>
+        <div class="logout">
+            <a href="../index.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+                Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-header">
+            <div class="page-title-area">
+                <span class="page-tag">| INNOVEX 2026 |</span>
+                <h1>Speakers Management</h1>
+                <div class="page-subtitle">Manage conference speakers.</div>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-profile">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                    <span>Organizer</span>
+                    <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <button class="btn-add" id="btn-add-speaker">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Add speaker
+                </button>
+            </div>
+        </div>
+
+        <div class="speakers-grid">
+            
+            <!-- LEFT: Speakers List -->
+            <div class="panel">
+                <h2 class="panel-title">Speakers</h2>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Talk topic</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="speakers-table-body">
+                        <!-- Data injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- RIGHT: Edit Speaker Form -->
+            <div class="panel">
+                <h2 class="panel-title" id="form-title">Edit speaker</h2>
+                
+                <form id="edit-speaker-form" enctype="multipart/form-data">
+                    <input type="hidden" id="edit-speaker-id" value="">
+                    
+                    <div class="image-upload-area">
+                        <img src="https://via.placeholder.com/150" alt="Avatar" class="edit-avatar" id="edit-avatar-preview">
+                        <label for="edit-avatar-input" class="btn-upload">
+                            <svg viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+                            Upload photo
+                        </label>
+                        <input type="file" id="edit-avatar-input" name="photo" accept="image/*" style="display: none;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-name">Full name</label>
+                        <input type="text" id="edit-name" name="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-bio">Biography</label>
+                        <textarea id="edit-bio" name="biography" class="form-control" required placeholder="Speaker's biography..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-topic">Talk topic</label>
+                        <input type="text" id="edit-topic" name="topic" class="form-control" required>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" class="btn-cancel" id="btn-cancel-edit">Cancel</button>
+                        <button type="submit" class="btn-save">Save changes</button>
+                    </div>
+                </form>
+
+                <div class="divider"></div>
+                
+                <button type="button" class="btn-delete" id="btn-delete-speaker">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    Delete speaker
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- MODAL FOR ADDING A NEW SPEAKER -->
+    <div class="modal-overlay" id="add-speaker-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-modal">
+                <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+            <h2 class="panel-title">Add new speaker</h2>
+            
+            <form id="add-speaker-form" enctype="multipart/form-data">
+                <div class="image-upload-area">
+                    <img src="https://via.placeholder.com/150" alt="Avatar" class="edit-avatar" id="add-avatar-preview">
+                    <label for="add-avatar-input" class="btn-upload">
+                        <svg viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+                        Upload photo
+                    </label>
+                    <input type="file" id="add-avatar-input" name="photo" accept="image/*" style="display: none;">
+                </div>
+
+                <div class="form-group">
+                    <label for="add-name">Full name</label>
+                    <input type="text" id="add-name" name="name" class="form-control" required placeholder="e.g. Amel Benali">
+                </div>
+                
+                <div class="form-group">
+                    <label for="add-bio">Biography</label>
+                    <textarea id="add-bio" name="biography" class="form-control" required placeholder="Speaker's biography..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="add-topic">Talk topic</label>
+                    <input type="text" id="add-topic" name="topic" class="form-control" required placeholder="e.g. Opening Keynote">
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" class="btn-cancel" id="btn-cancel-add">Cancel</button>
+                    <button type="submit" class="btn-save">Add speaker</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast">Success!</div>
+
+    <script src="../assets/js/speakers.js"></script>
+</body>
+</html>
