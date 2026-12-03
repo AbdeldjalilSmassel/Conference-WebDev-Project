@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", function() {
 
-    const apiEndpoint = '../backend/get_dashboard_data.php'; //add the php file here
+    // FIX: Organizer pages are inside frontend/organizer/, so root backend/ is ../../backend/
+    const apiEndpoint = '../../backend/get_dashboard_data.php';
     /*Make sure the php return this json:
    {
     "stats": {

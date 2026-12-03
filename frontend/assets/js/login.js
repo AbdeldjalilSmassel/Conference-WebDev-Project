@@ -15,8 +15,8 @@ document.addEventListener("DOMContentLoaded", function() {
         const formData = new FormData(this);
 
         // Send to backend
-        // NOTE: Change this URL if your friend puts login.php somewhere else
-        fetch('../backend/login.php', {
+        // FIX: Organizer pages are inside frontend/organizer/, so root backend/ is ../../backend/ (not ../backend/)
+        fetch('../../backend/login.php', {
             method: 'POST',
             body: formData
         })

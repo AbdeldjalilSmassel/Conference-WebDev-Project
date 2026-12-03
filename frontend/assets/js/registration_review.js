@@ -2,13 +2,14 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // =========================================================================
     // ⚠️ BACKEND API ENDPOINTS (YOUR FRIEND CAN CHANGE THESE)
+    // FIX: Organizer pages live in frontend/organizer/, so root backend/ is ../../backend/
     // =========================================================================
-    const API_GET_REGISTRATIONS = '../backend/get_registrations.php';
-    const API_GET_DETAILS       = '../backend/get_registration_details.php';
-    const API_UPDATE_REGISTRATION = '../backend/update_registration.php';
-    const API_UPDATE_STATUS     = '../backend/update_status.php';
-    const API_DELETE_REGISTRATION = '../backend/delete_registration.php';
-    const API_EXPORT_CSV        = '../backend/export_csv.php';
+    const API_GET_REGISTRATIONS   = '../../backend/get_registrations.php';
+    const API_GET_DETAILS         = '../../backend/get_registration_details.php';
+    const API_UPDATE_REGISTRATION = '../../backend/update_registration.php';
+    const API_UPDATE_STATUS       = '../../backend/update_status.php';
+    const API_DELETE_REGISTRATION = '../../backend/delete_registration.php';
+    const API_EXPORT_CSV          = '../../backend/export_csv.php';
 
     // Configuration Variables
     let currentPage = 1;

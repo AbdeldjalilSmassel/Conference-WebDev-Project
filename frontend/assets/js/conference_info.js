@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", function() {
 
     // --- 1. SETUP API ENDPOINTS ---
-    const fetchUrl = '../backend/get_conference_info.php'; //your php GET in here
+    // FIX: Organizer pages are inside frontend/organizer/, so root backend/ is ../../backend/
+    const fetchUrl = '../../backend/get_conference_info.php';
     /*Make sure it returns this:
     {
   "name": "INNOVEX 2026",
@@ -22,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function() {
 }
 
     */
-    const saveUrl = '../backend/update_conference_info.php';//your php Update in here
+    const saveUrl = '../../backend/update_conference_info.php'; // FIX: Use ../../backend/ from frontend/organizer/
     /*Make sure it returns { "success" : true}  or {"success": false, "message": "Error details here"} */
     // --- 2. OBJECTIVES LOGIC ---
     const objectivesContainer = document.getElementById('objectives-container');

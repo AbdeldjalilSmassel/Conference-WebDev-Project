@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", function() {
-    const apiGetUrl = '../backend/get_team.php';
-    const apiSaveUrl = '../backend/save_team_member.php';
-    const apiDeleteUrl = '../backend/delete_team_member.php';
+    // FIX: Organizer pages live in frontend/organizer/, so root backend/ is ../../backend/
+    const apiGetUrl = '../../backend/get_team.php';
+    const apiSaveUrl = '../../backend/save_team_member.php';
+    const apiDeleteUrl = '../../backend/delete_team_member.php';
 
     const tableBody = document.getElementById('team-table-body');
     const toast = document.getElementById('toast');

@@ -2,11 +2,12 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // =========================================================================
     // ⚠️ SET YOUR BACKEND PHP FILE PATHS HERE (YOUR FRIEND CAN CHANGE THESE)
+    // FIX: Organizer pages live in frontend/organizer/, so root backend/ is ../../backend/
     // =========================================================================
-    const API_GET_SPEAKERS   = '../backend/get_speakers.php';
-    const API_GET_SPEAKER    = '../backend/get_speaker.php';
-    const API_SAVE_SPEAKER   = '../backend/save_speaker.php';
-    const API_DELETE_SPEAKER = '../backend/delete_speaker.php';
+    const API_GET_SPEAKERS   = '../../backend/get_speakers.php';
+    const API_GET_SPEAKER    = '../../backend/get_speaker.php';
+    const API_SAVE_SPEAKER   = '../../backend/save_speaker.php';
+    const API_DELETE_SPEAKER = '../../backend/delete_speaker.php';
     // =========================================================================
 
 
