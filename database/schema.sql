@@ -1,89 +1,93 @@
--- Conference Website Initial Database Schema
--- Based on Section 4 (Suggested Data Model) of the Project Specification
+-- ============================================================================
+-- INNOVEX 2026 — SQLite Database Schema
+-- Matches backend/config/db.php 1-to-1 (English table and column names)
+-- ============================================================================
 
-CREATE DATABASE IF NOT EXISTS conference_db
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
+PRAGMA foreign_keys = ON;
 
-USE conference_db;
+-- 1. Organizers (Admin accounts & Organizing Team presentation)
+CREATE TABLE IF NOT EXISTS organizers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT UNIQUE,
+    password_hash TEXT,
+    role TEXT NOT NULL DEFAULT 'Organizer',
+    institution TEXT NOT NULL DEFAULT 'University of Constantine',
+    photo TEXT DEFAULT '',
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
 
--- 1. Organizers (Admin accounts & team presentation)
-CREATE TABLE IF NOT EXISTS organisateurs (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(100) NOT NULL,
-    prenom VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL UNIQUE,
-    mot_de_passe VARCHAR(255) NOT NULL,
-    role VARCHAR(100) DEFAULT NULL,
-    institution VARCHAR(150) DEFAULT NULL,
-    photo VARCHAR(255) DEFAULT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
-
--- 2. General Conference Information
+-- 2. General Conference Information (single-row configuration table)
 CREATE TABLE IF NOT EXISTS conference_info (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    titre VARCHAR(255) NOT NULL,
-    theme VARCHAR(255) DEFAULT NULL,
-    description TEXT,
-    objectifs TEXT,
-    public_cible TEXT,
-    sujets TEXT,
-    date_debut DATETIME NOT NULL,
-    date_fin DATETIME NOT NULL,
-    lieu VARCHAR(255) DEFAULT NULL,
-    adresse VARCHAR(255) DEFAULT NULL,
-    latitude DECIMAL(10, 8) DEFAULT NULL,
-    longitude DECIMAL(11, 8) DEFAULT NULL,
-    capacite_max INT DEFAULT NULL,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    name TEXT NOT NULL,
+    title_main TEXT NOT NULL,
+    theme TEXT NOT NULL,
+    description TEXT NOT NULL,
+    objectives TEXT NOT NULL,
+    start_date TEXT NOT NULL,
+    end_date TEXT NOT NULL,
+    venue TEXT NOT NULL,
+    address TEXT NOT NULL,
+    latitude TEXT DEFAULT '',
+    longitude TEXT DEFAULT '',
+    capacity INTEGER NOT NULL DEFAULT 500,
+    target_audience TEXT NOT NULL,
+    topics TEXT NOT NULL
+);
 
 -- 3. Speakers
-CREATE TABLE IF NOT EXISTS intervenants (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(150) NOT NULL,
-    photo VARCHAR(255) DEFAULT NULL,
-    biographie TEXT,
-    sujet_intervention VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS speakers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    title TEXT DEFAULT 'Keynote Speaker',
+    topic TEXT NOT NULL,
+    biography TEXT NOT NULL,
+    photo TEXT DEFAULT ''
+);
 
 -- 4. Conference Program / Sessions
-CREATE TABLE IF NOT EXISTS programme (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    titre VARCHAR(255) NOT NULL,
-    jour DATE NOT NULL,
-    heure_debut TIME NOT NULL,
-    heure_fin TIME NOT NULL,
-    salle VARCHAR(100) DEFAULT NULL,
-    intervenant_id INT DEFAULT NULL,
-    CONSTRAINT fk_programme_intervenant
-        FOREIGN KEY (intervenant_id) REFERENCES intervenants(id)
-        ON DELETE SET NULL
-) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    day_number INTEGER NOT NULL DEFAULT 1,
+    date TEXT NOT NULL,
+    time_start TEXT NOT NULL,
+    time_end TEXT NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT DEFAULT '',
+    speaker_id INTEGER DEFAULT NULL,
+    room TEXT NOT NULL,
+    FOREIGN KEY (speaker_id) REFERENCES speakers(id) ON DELETE SET NULL
+);
 
 -- 5. Participant Registrations
-CREATE TABLE IF NOT EXISTS inscriptions (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(100) NOT NULL,
-    prenom VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL,
-    telephone VARCHAR(30) NOT NULL,
-    organisation VARCHAR(150) NOT NULL,
-    categorie ENUM('Student', 'Professional', 'Academic') NOT NULL,
-    sessions_souhaitees TEXT,
-    certificat_scolarite VARCHAR(255) DEFAULT NULL,
-    statut ENUM('pending', 'confirmed', 'rejected', 'waitlist') NOT NULL DEFAULT 'pending',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS registrations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    phone TEXT NOT NULL,
+    organization TEXT NOT NULL,
+    category TEXT NOT NULL CHECK (category IN ('Student', 'Professional', 'Academic')),
+    desired_sessions TEXT DEFAULT '',
+    certificate_path TEXT DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Confirmed', 'Rejected', 'Waitlist')),
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
 
--- 6. Contact Messages (Optional / Bonus)
-CREATE TABLE IF NOT EXISTS messages_contact (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(150) NOT NULL,
-    email VARCHAR(150) NOT NULL,
-    sujet VARCHAR(255) NOT NULL,
+-- 6. Contact Messages
+CREATE TABLE IF NOT EXISTS contact_messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    subject TEXT NOT NULL,
     message TEXT NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 7. Frequently Asked Questions (FAQ)
+CREATE TABLE IF NOT EXISTS faqs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    question TEXT NOT NULL,
+    answer TEXT NOT NULL
+);

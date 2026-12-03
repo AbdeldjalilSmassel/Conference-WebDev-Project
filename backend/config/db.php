@@ -107,7 +107,7 @@ function initDatabase($pdo)
         );
     ");
 
-    // 4. Program Sessions table
+    // 4. Program Sessions table (links to speakers via foreign key)
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS sessions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -117,8 +117,9 @@ function initDatabase($pdo)
             time_end TEXT NOT NULL,
             title TEXT NOT NULL,
             description TEXT DEFAULT '',
-            speaker_name TEXT NOT NULL,
-            room TEXT NOT NULL
+            speaker_id INTEGER DEFAULT NULL,
+            room TEXT NOT NULL,
+            FOREIGN KEY (speaker_id) REFERENCES speakers(id) ON DELETE SET NULL
         );
     ");
 
@@ -131,10 +132,10 @@ function initDatabase($pdo)
             email TEXT NOT NULL UNIQUE,
             phone TEXT NOT NULL,
             organization TEXT NOT NULL,
-            category TEXT NOT NULL,
+            category TEXT NOT NULL CHECK (category IN ('Student', 'Professional', 'Academic')),
             desired_sessions TEXT DEFAULT '',
             certificate_path TEXT DEFAULT '',
-            status TEXT NOT NULL DEFAULT 'Pending',
+            status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Confirmed', 'Rejected', 'Waitlist')),
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         );
     ");
@@ -225,7 +226,7 @@ function seedStarterData($pdo)
         'topics'          => 'AI & Machine Learning, Cybersecurity, IoT & Smart Cities, Web3 & Cloud Computing',
     ]);
 
-    // Default Speakers
+    // Default Speakers (save inserted IDs so sessions link cleanly via speaker_id)
     $speakerStmt = $pdo->prepare("
         INSERT INTO speakers (name, title, topic, biography)
         VALUES (:name, :title, :topic, :biography)
@@ -235,6 +236,7 @@ function seedStarterData($pdo)
         ['Prof. Nadia Khelifi', 'Cybersecurity Lead', 'Securing Modern Web & Cloud Systems', 'Professor of computer security with 15 years of experience in cryptography and resilient infrastructure.'],
         ['Youssef Mansouri', 'IoT Systems Architect', 'IoT & Smart Cities in North Africa', 'Lead architect designing connected sensor networks and energy-efficient smart urban solutions.'],
     ];
+    $speakerIds = [];
     foreach ($speakers as $s) {
         $speakerStmt->execute([
             'name'      => $s[0],
@@ -242,29 +244,30 @@ function seedStarterData($pdo)
             'topic'     => $s[2],
             'biography' => $s[3],
         ]);
+        $speakerIds[$s[0]] = (int) $pdo->lastInsertId();
     }
 
     // Default Sessions (across 3 days)
     $sessionStmt = $pdo->prepare("
-        INSERT INTO sessions (day_number, date, time_start, time_end, title, description, speaker_name, room)
-        VALUES (:day_number, :date, :time_start, :time_end, :title, :description, :speaker_name, :room)
+        INSERT INTO sessions (day_number, date, time_start, time_end, title, description, speaker_id, room)
+        VALUES (:day_number, :date, :time_start, :time_end, :title, :description, :speaker_id, :room)
     ");
     $sessions = [
-        [1, '2026-12-26', '09:00', '10:30', 'Opening Keynote: The Next Era of AI', 'Explore how artificial intelligence is evolving and what it means for research and industry.', 'Dr. Adam Carter', 'Main Hall'],
-        [1, '2026-12-26', '11:00', '12:30', 'Securing Modern Web & Cloud Systems', 'Hands-on overview of common web threats and practical defensive architectures.', 'Prof. Nadia Khelifi', 'Room A'],
-        [2, '2026-12-27', '09:30', '11:00', 'IoT & Smart Cities Workshop', 'Building real-time telemetry dashboards with low-power sensors and cloud APIs.', 'Youssef Mansouri', 'Room B'],
-        [3, '2026-12-28', '14:00', '15:30', 'Closing Panel & Innovation Awards', 'Final discussion with all speakers and awards for the best student projects.', 'Dr. Adam Carter', 'Main Hall'],
+        [1, '2026-12-26', '09:00', '10:30', 'Opening Keynote: The Next Era of AI', 'Explore how artificial intelligence is evolving and what it means for research and industry.', $speakerIds['Dr. Adam Carter'], 'Main Hall'],
+        [1, '2026-12-26', '11:00', '12:30', 'Securing Modern Web & Cloud Systems', 'Hands-on overview of common web threats and practical defensive architectures.', $speakerIds['Prof. Nadia Khelifi'], 'Room A'],
+        [2, '2026-12-27', '09:30', '11:00', 'IoT & Smart Cities Workshop', 'Building real-time telemetry dashboards with low-power sensors and cloud APIs.', $speakerIds['Youssef Mansouri'], 'Room B'],
+        [3, '2026-12-28', '14:00', '15:30', 'Closing Panel & Innovation Awards', 'Final discussion with all speakers and awards for the best student projects.', $speakerIds['Dr. Adam Carter'], 'Main Hall'],
     ];
     foreach ($sessions as $ses) {
         $sessionStmt->execute([
-            'day_number'   => $ses[0],
-            'date'         => $ses[1],
-            'time_start'   => $ses[2],
-            'time_end'     => $ses[3],
-            'title'        => $ses[4],
-            'description'  => $ses[5],
-            'speaker_name' => $ses[6],
-            'room'         => $ses[7],
+            'day_number'  => $ses[0],
+            'date'        => $ses[1],
+            'time_start'  => $ses[2],
+            'time_end'    => $ses[3],
+            'title'       => $ses[4],
+            'description' => $ses[5],
+            'speaker_id'  => $ses[6],
+            'room'        => $ses[7],
         ]);
     }
 
