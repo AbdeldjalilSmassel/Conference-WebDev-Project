@@ -107,7 +107,8 @@
                     <input type="hidden" id="member-id" name="id" value="">
                     
                     <div class="image-upload-area">
-                        <img src="https://via.placeholder.com/150" alt="Avatar" class="edit-avatar" id="avatar-preview">
+                        <!-- FIX: Replaced dead via.placeholder.com URL with an inline SVG avatar fallback -->
+                        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%232b1745'/%3E%3Ccircle cx='75' cy='58' r='26' fill='%23b8b5c6'/%3E%3Cpath d='M30 135c0-25 20-42 45-42s45 17 45 42' fill='%23b8b5c6'/%3E%3C/svg%3E" alt="Avatar" class="edit-avatar" id="avatar-preview">
                         <label for="avatar-input" class="btn-upload">
                             <svg viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
                             Change photo
@@ -153,7 +154,8 @@
             
             <form id="add-member-form" enctype="multipart/form-data">
                 <div class="image-upload-area">
-                    <img src="https://via.placeholder.com/150" alt="Avatar" class="edit-avatar" id="add-avatar-preview">
+                    <!-- FIX: Replaced dead via.placeholder.com URL with an inline SVG avatar fallback -->
+                    <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%232b1745'/%3E%3Ccircle cx='75' cy='58' r='26' fill='%23b8b5c6'/%3E%3Cpath d='M30 135c0-25 20-42 45-42s45 17 45 42' fill='%23b8b5c6'/%3E%3C/svg%3E" alt="Avatar" class="edit-avatar" id="add-avatar-preview">
                     <label for="add-avatar-input" class="btn-upload">
                         <svg viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
                         Upload photo

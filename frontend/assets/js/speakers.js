@@ -57,6 +57,9 @@ document.addEventListener("DOMContentLoaded", function() {
     */
     // =========================================================================
 
+    // FIX: Replaced defunct https://via.placeholder.com/150 with an inline SVG avatar fallback
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%232b1745'/%3E%3Ccircle cx='75' cy='58' r='26' fill='%23b8b5c6'/%3E%3Cpath d='M30 135c0-25 20-42 45-42s45 17 45 42' fill='%23b8b5c6'/%3E%3C/svg%3E";
+
     let currentSpeakerId = null;
 
     // DOM Elements
@@ -91,7 +94,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     if (speaker.id == currentSpeakerId) tr.classList.add('active-row');
 
                     // Fallback image if photo is missing
-                    const imgSrc = speaker.photo ? speaker.photo : 'https://via.placeholder.com/150';
+                    const imgSrc = speaker.photo ? speaker.photo : DEFAULT_AVATAR;
 
                     tr.innerHTML = `
                         <td>
@@ -130,7 +133,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 if (data.photo) {
                     editPreview.src = data.photo;
                 } else {
-                    editPreview.src = 'https://via.placeholder.com/150';
+                    editPreview.src = DEFAULT_AVATAR;
                 }
 
                 // Reset file input so previous selections don't linger
@@ -143,7 +146,7 @@ document.addEventListener("DOMContentLoaded", function() {
     function resetEditForm() {
         editForm.reset();
         document.getElementById('edit-speaker-id').value = '';
-        editPreview.src = 'https://via.placeholder.com/150';
+        editPreview.src = DEFAULT_AVATAR;
         currentSpeakerId = null;
         loadSpeakers();
     }
@@ -163,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function() {
     // 5. Modal Logic (Add Speaker)
     document.getElementById('btn-add-speaker').addEventListener('click', () => {
         document.getElementById('add-speaker-form').reset();
-        addPreview.src = 'https://via.placeholder.com/150';
+        addPreview.src = DEFAULT_AVATAR;
         modalOverlay.style.display = 'flex';
     });
 

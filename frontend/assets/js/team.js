@@ -4,6 +4,9 @@ document.addEventListener("DOMContentLoaded", function() {
     const apiSaveUrl = '../../backend/save_team_member.php';
     const apiDeleteUrl = '../../backend/delete_team_member.php';
 
+    // FIX: Replaced defunct https://via.placeholder.com/150 with an inline SVG avatar fallback
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%232b1745'/%3E%3Ccircle cx='75' cy='58' r='26' fill='%23b8b5c6'/%3E%3Cpath d='M30 135c0-25 20-42 45-42s45 17 45 42' fill='%23b8b5c6'/%3E%3C/svg%3E";
+
     const tableBody = document.getElementById('team-table-body');
     const toast = document.getElementById('toast');
 
@@ -38,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                 data.forEach(member => {
                     const tr = document.createElement('tr');
-                    const imgSrc = member.photo ? `../${member.photo}` : 'https://via.placeholder.com/150';
+                    const imgSrc = member.photo ? `../${member.photo}` : DEFAULT_AVATAR;
 
                     tr.innerHTML = `
                         <td>
@@ -73,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function() {
         document.getElementById('role').value = member.role;
         document.getElementById('institution').value = member.institution;
 
-        const imgSrc = member.photo ? `../${member.photo}` : 'https://via.placeholder.com/150';
+        const imgSrc = member.photo ? `../${member.photo}` : DEFAULT_AVATAR;
         avatarPreview.src = imgSrc;
 
         btnDelete.style.display = 'flex';
@@ -84,7 +87,7 @@ document.addEventListener("DOMContentLoaded", function() {
         document.querySelectorAll('tr').forEach(r => r.classList.remove('active-row'));
         editForm.reset();
         document.getElementById('member-id').value = '';
-        avatarPreview.src = 'https://via.placeholder.com/150';
+        avatarPreview.src = DEFAULT_AVATAR;
         formTitle.textContent = "Edit team member";
         btnDelete.style.display = 'none';
     }
@@ -97,7 +100,7 @@ document.addEventListener("DOMContentLoaded", function() {
     // --- 3. MODAL LOGIC (Add Member) ---
     btnAddNew.addEventListener('click', () => {
         addForm.reset();
-        addAvatarPreview.src = 'https://via.placeholder.com/150';
+        addAvatarPreview.src = DEFAULT_AVATAR;
         modal.style.display = 'flex';
     });
 
