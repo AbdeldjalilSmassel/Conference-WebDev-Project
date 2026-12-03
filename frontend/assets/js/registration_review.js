@@ -259,16 +259,20 @@ document.addEventListener("DOMContentLoaded", function() {
         loadRegistrations();
     }
 
+    // FIX: Added 300ms debounced live search on input (previously only searched when pressing Enter)
+    let searchDebounceTimer = null;
     searchInput.addEventListener('input', function() {
         currentFilters.search = this.value;
-        // Add debounce if needed, but for now reset page and search
-        currentPage = 1;
-        // Optional: use a timeout to prevent spamming fetch on every keystroke
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(resetAndSearch, 300);
     });
 
-    // Trigger search on Enter or blur
+    // Trigger search immediately on Enter
     searchInput.addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') resetAndSearch();
+        if (e.key === 'Enter') {
+            clearTimeout(searchDebounceTimer);
+            resetAndSearch();
+        }
     });
 
     filterStatus.addEventListener('change', function() {
