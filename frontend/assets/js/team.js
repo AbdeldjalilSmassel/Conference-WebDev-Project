@@ -41,7 +41,10 @@ document.addEventListener("DOMContentLoaded", function() {
 
                 data.forEach(member => {
                     const tr = document.createElement('tr');
-                    const imgSrc = member.photo ? `../${member.photo}` : DEFAULT_AVATAR;
+                    // FIX: Use root-relative /backend/... (or full http) URLs directly instead of broken ../ prefix
+                    const imgSrc = member.photo
+                        ? (member.photo.startsWith('/') || member.photo.startsWith('http') ? member.photo : `../../${member.photo}`)
+                        : DEFAULT_AVATAR;
 
                     tr.innerHTML = `
                         <td>
@@ -76,7 +79,10 @@ document.addEventListener("DOMContentLoaded", function() {
         document.getElementById('role').value = member.role;
         document.getElementById('institution').value = member.institution;
 
-        const imgSrc = member.photo ? `../${member.photo}` : DEFAULT_AVATAR;
+        // FIX: Use root-relative /backend/... (or full http) URLs directly instead of broken ../ prefix
+        const imgSrc = member.photo
+            ? (member.photo.startsWith('/') || member.photo.startsWith('http') ? member.photo : `../../${member.photo}`)
+            : DEFAULT_AVATAR;
         avatarPreview.src = imgSrc;
 
         btnDelete.style.display = 'flex';
