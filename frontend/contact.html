@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - INNOVEX 2026</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Inter:wght@400;600;800&family=Roboto+Mono:wght@400;600&family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/contact.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-container">
+        <img src="assets/images/logo.png" alt="INNOVEX Logo" class="logo-img">
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="session.html">Sessions</a>
+        <a href="registration.html">Registration</a>
+        <a href="#" class="active">Contact</a>
+    </nav>
+
+    <div class="header-right">
+        <a href="organizer/login.html" class="btn-login">
+            ORGANIZER PANEL ↗
+        </a>
+    </div>
+</header>
+
+<main class="contact-section">
+    <!-- Background Skyline Effect -->
+    <div class="skyline-bg"></div>
+
+    <!-- DEFAULT VIEW: CONTACT FORM -->
+    <div class="contact-container" id="contact-form-view">
+
+        <!-- Left Side: Info -->
+        <div class="contact-info">
+            <div class="tagline">| CONTACT US |</div>
+            <h1>Get in <span>Touch</span></h1>
+            <p class="contact-desc">Have a question? Our team is here to help.</p>
+
+            <div class="info-card">
+                <div class="info-item">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+                    <div class="info-text">
+                        <strong>Email Us</strong>
+                        <span id="dyn-email">info@innovex.com</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    </div>
+                    <div class="info-text">
+                        <strong>Call Us</strong>
+                        <span id="dyn-phone">+213 555 123 456</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                    </div>
+                    <div class="info-text">
+                        <strong>Our Location</strong>
+                        <span id="dyn-location">Zenith – Constantine</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Form -->
+        <div class="contact-form-wrapper">
+            <form id="contact-form">
+
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <div class="select-wrapper">
+                        <select id="subject" name="subject" required>
+                            <option value="" disabled selected>Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="registration">Registration Issue</option>
+                            <option value="sponsorship">Sponsorship</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" placeholder="Your message..." rows="5" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit" id="send-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    Send Message
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- SUCCESS VIEW: MESSAGE SENT -->
+    <div class="success-screen" id="success-screen">
+        <div class="success-card">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h2>Message <span>Sent!</span></h2>
+            <p>Thank you for reaching out. We'll get back to you soon.</p>
+            <a href="index.html" class="btn-home">
+                Back to Home
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+        </div>
+    </div>
+
+</main>
+
+<!-- Toast Notification (for errors) -->
+<div id="toast">Message sent successfully!</div>
+
+<script src="assets/js/contact.js"></script>
+</body>
+</html>
