@@ -39,6 +39,9 @@ function getDB()
         // Enforce foreign keys in SQLite
         $pdo->exec('PRAGMA foreign_keys = ON;');
 
+        // Ensure SQLite file is writable by both Apache (www-data) and CLI tools
+        @chmod($dbPath, 0666);
+
         // Make sure tables and starter data exist
         initDatabase($pdo);
 

@@ -27,6 +27,87 @@
     display: none;
 }
 
+/* ============================================================================
+ * Account Profile Dropdown (.user-profile)
+ * ============================================================================ */
+.user-profile {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+}
+
+.user-profile .chevron {
+    transition: transform 0.2s ease;
+}
+
+.user-profile.open .chevron {
+    transform: rotate(180deg);
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 230px;
+    background: #160926;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+    padding: 8px;
+    z-index: 1050;
+}
+
+.user-profile.open .profile-dropdown {
+    display: block;
+}
+
+.profile-dropdown-header {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 6px;
+}
+
+.profile-dropdown-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.profile-dropdown-meta {
+    font-size: 0.78rem;
+    color: #b8b5c6;
+    margin-top: 2px;
+    word-break: break-word;
+}
+
+.profile-dropdown-item {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: #e5e7eb;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.profile-dropdown-item:hover {
+    background: rgba(168, 85, 247, 0.18);
+    color: #ffffff;
+}
+
+.profile-dropdown-item.danger {
+    color: #fca5a5;
+}
+
+.profile-dropdown-item.danger:hover {
+    background: rgba(239, 68, 68, 0.18);
+    color: #ffffff;
+}
+
 @media (max-width: 900px) {
     html, body {
         max-width: 100%;

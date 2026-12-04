@@ -22,3 +22,5 @@ RUN mkdir -p /var/www/html/backend/uploads/certificates \
     && chmod -R 775 /var/www/html/backend
 
 EXPOSE 80
+
+CMD ["sh", "-c", "chmod -f 666 /var/www/html/backend/database.sqlite 2>/dev/null || true; exec apache2-foreground"]

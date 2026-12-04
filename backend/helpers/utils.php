@@ -16,6 +16,20 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Return clean JSON (instead of an empty 500) if an uncaught exception occurs
+set_exception_handler(function ($e) {
+    error_log('API Uncaught Exception: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: application/json; charset=utf-8');
+    }
+    echo json_encode([
+        'success' => false,
+        'message' => 'Server error: ' . $e->getMessage()
+    ]);
+    exit;
+});
+
 /**
  * Sends a JSON response with the given HTTP status code and exits.
  * (Equivalent to `res.status(code).json(data)` in Express!)
