@@ -29,14 +29,16 @@ function sendJson($data, $statusCode = 200)
 }
 
 /**
- * Cleans user text input to prevent XSS attacks (htmlspecialchars + trim).
+ * Cleans user text input to prevent XSS attacks (strips HTML tags & angle brackets)
+ * without double-encoding characters like `&`, `'`, or `"` in JSON/form inputs.
  */
 function sanitize($value)
 {
     if ($value === null) {
         return '';
     }
-    return htmlspecialchars(trim((string) $value), ENT_QUOTES, 'UTF-8');
+    $clean = strip_tags(trim((string) $value));
+    return str_replace(['<', '>'], '', $clean);
 }
 
 /**

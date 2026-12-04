@@ -369,13 +369,26 @@ input[type="file"]::file-selector-button {
 @media (max-width: 900px) {
     header {
         grid-template-columns: 1fr auto;
+        row-gap: 12px;
         padding: 15px 20px;
     }
-    nav { display: none; }
+    .logo-img { height: 48px; }
+    .btn-login { padding: 8px 14px; font-size: 0.78rem; }
+    nav {
+        display: flex;
+        grid-column: 1 / -1;
+        order: 3;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 24px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
     .form-wrapper { padding: 30px; }
 }
 
 @media (max-width: 650px) {
+    .form-wrapper { padding: 24px 18px; }
     .form-row { grid-template-columns: 1fr; gap: 15px; margin-bottom: 15px; }
     h2 { font-size: 2rem; }
 }
