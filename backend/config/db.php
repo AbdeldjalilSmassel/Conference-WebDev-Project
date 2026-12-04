@@ -151,9 +151,23 @@ function initDatabase($pdo)
             email TEXT NOT NULL,
             subject TEXT NOT NULL,
             message TEXT NOT NULL,
+            is_read INTEGER NOT NULL DEFAULT 0,
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         );
     ");
+
+    // Idempotent schema migration for existing SQLite files missing `is_read`
+    $cmCols = $pdo->query("PRAGMA table_info(contact_messages)")->fetchAll();
+    $hasIsRead = false;
+    foreach ($cmCols as $col) {
+        if (isset($col['name']) && $col['name'] === 'is_read') {
+            $hasIsRead = true;
+            break;
+        }
+    }
+    if (!$hasIsRead) {
+        $pdo->exec("ALTER TABLE contact_messages ADD COLUMN is_read INTEGER NOT NULL DEFAULT 0");
+    }
 
     // 7. FAQ table
     $pdo->exec("

@@ -34,7 +34,7 @@ function getAllContactMessages()
 {
     $pdo = getDB();
     $stmt = $pdo->query('
-        SELECT id, name, email, subject, message, created_at
+        SELECT id, name, email, subject, message, is_read, created_at
         FROM contact_messages
         ORDER BY id DESC
     ');
@@ -48,13 +48,23 @@ function getContactMessageById($id)
 {
     $pdo = getDB();
     $stmt = $pdo->prepare('
-        SELECT id, name, email, subject, message, created_at
+        SELECT id, name, email, subject, message, is_read, created_at
         FROM contact_messages
         WHERE id = :id
         LIMIT 1
     ');
     $stmt->execute(['id' => (int) $id]);
     return $stmt->fetch();
+}
+
+/**
+ * Marks a contact message as read.
+ */
+function markContactMessageRead($id)
+{
+    $pdo = getDB();
+    $stmt = $pdo->prepare('UPDATE contact_messages SET is_read = 1 WHERE id = :id');
+    return $stmt->execute(['id' => (int) $id]);
 }
 
 /**
@@ -65,6 +75,23 @@ function deleteContactMessage($id)
     $pdo = getDB();
     $stmt = $pdo->prepare('DELETE FROM contact_messages WHERE id = :id');
     return $stmt->execute(['id' => (int) $id]);
+}
+
+/**
+ * Returns the primary organizer email for public contact info.
+ */
+function getPrimaryContactEmail()
+{
+    $pdo = getDB();
+    $stmt = $pdo->query("
+        SELECT email
+        FROM organizers
+        WHERE email IS NOT NULL AND email <> ''
+        ORDER BY id ASC
+        LIMIT 1
+    ");
+    $email = $stmt->fetchColumn();
+    return $email ? (string) $email : 'info@innovex.com';
 }
 
 /**

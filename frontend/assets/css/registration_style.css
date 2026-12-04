@@ -768,3 +768,92 @@ body {
     .btn-action { width: 100%; justify-content: center; }
     .badge-header { flex-direction: column; gap: 15px; text-align: center; }
 }
+
+@page {
+    size: auto;
+    margin: 10mm;
+}
+
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    html, body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #0f061c !important;
+        display: block !important;
+        overflow: visible !important;
+    }
+
+    header,
+    .skyline-bg,
+    .top-tag,
+    .form-wrapper > h2,
+    #capacity-badge-container,
+    #registration-form,
+    .success-icon,
+    .confirmation-title,
+    .confirmation-subtitle,
+    .action-buttons {
+        display: none !important;
+    }
+
+    .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        display: block !important;
+    }
+
+    .form-wrapper {
+        width: 100% !important;
+        max-width: 720px !important;
+        margin: 0 auto !important;
+        padding: 12px 0 0 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+    }
+
+    #success-message {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .badge-wrapper {
+        margin: 0 auto !important;
+        padding-top: 26px !important;
+        opacity: 1 !important;
+        animation: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .badge-card {
+        background: #0f061c !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .badge-body {
+        grid-template-columns: 1fr 1fr !important;
+        padding: 18px 22px !important;
+        gap: 18px !important;
+    }
+
+    .badge-header,
+    .badge-footer {
+        padding: 14px 22px !important;
+    }
+}

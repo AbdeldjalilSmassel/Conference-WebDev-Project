@@ -129,12 +129,17 @@
     .speakers-grid,
     .team-grid,
     .form-grid,
+    .messages-layout,
+    .toolbar,
+    .message-list,
+    .message-details,
     .stats-grid > *,
     .registrations-grid > *,
     .sessions-grid > *,
     .speakers-grid > *,
     .team-grid > *,
-    .form-grid > * {
+    .form-grid > *,
+    .messages-layout > * {
         min-width: 0;
         max-width: 100%;
     }
@@ -193,6 +198,20 @@
     .input-row,
     .form-row {
         grid-template-columns: 1fr !important;
+    }
+
+    .toolbar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .messages-layout {
+        grid-template-columns: 1fr !important;
+        height: auto !important;
+    }
+
+    .message-list {
+        max-height: 360px !important;
     }
 
     .pagination-area {
