@@ -103,7 +103,12 @@ function handleLogout()
     }
 
     // Sidebar Logout button is an <a> tag (GET), so redirect back to login page
-    header('Location: ../frontend/organizer/login.html');
+    $docRoot = rtrim((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''), '/\\');
+    if (preg_match('#[/\\\\]frontend$#', $docRoot)) {
+        header('Location: /organizer/login.html');
+    } else {
+        header('Location: ../frontend/organizer/login.html');
+    }
     exit;
 }
 
